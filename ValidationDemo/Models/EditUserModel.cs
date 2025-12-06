@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using ValidationDemo.ValidationAttributes;
 
 namespace ValidationDemo.Models
 {
@@ -13,7 +14,7 @@ namespace ValidationDemo.Models
         public string Username { get; set; }
 
         [Required(ErrorMessage = "Email field must not be empty")]
-        [EmailAddress(ErrorMessage = "Invalid Email Address")]
+        [CustomEmail(ErrorMessage = "Please enter a valid email address")]
         [Display(Name = "Email Address")]
         public string Email { get; set; }
 
@@ -25,6 +26,7 @@ namespace ValidationDemo.Models
         [Required(ErrorMessage = "Phone Number must be filled")]
         [Phone(ErrorMessage = "Invalid mobile number")]
         [Display(Name = "Mobile Number")]
+        [IndianMobile(ErrorMessage = "Please enter a valid 10-digit Indian mobile number")]
         public string PhoneNumber { get; set; }
 
         [Url(ErrorMessage = "Invalid Url")]

@@ -12,6 +12,10 @@
         var alphanumericRegex = /^[a-zA-Z0-9]+$/;
         return alphanumericRegex.test(value);
     });
+    // Custom validation rule: Valid Indian phone number
+    $.validator.addMethod("indianphone", function (value, element) {
+        return this.optional(element) || /^[6-9]\d{9}$/.test(value.replace(/[\s()-]/g, ''));
+    }, "Please enter a valid 10-digit Indian mobile number");
 
     // Register the unobtrusive adapter
     $.validator.unobtrusive.adapters.add("alphanumeric", [], function (options) {
