@@ -1,0 +1,101 @@
+﻿@model ValidationDemo.Models.EditUserModel
+
+@{
+    ViewData["Title"] = "Edit User";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-warning text-dark">
+                    <h3 class="mb-0">Edit User Information</h3>
+                </div>
+                <div class="card-body">
+                    <!-- Validation Summary -->
+                    <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
+
+                    <form asp-controller="User" asp-action="Edit" asp-route-id="@Model.Id" method="post">
+                        <!-- Hidden field for Id -->
+                        <input asp-for="Id" type="hidden" />
+
+                        <!-- Username Field -->
+                        <div class="mb-3">
+                            <label asp-for="Username" class="form-label"></label>
+                            <input asp-for="Username" class="form-control" placeholder="Enter username" />
+                            <span asp-validation-for="Username" class="text-danger"></span>
+                        </div>
+
+                        <!-- Email Field -->
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" placeholder="Enter email" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <!-- Age Field -->
+                        <div class="mb-3">
+                            <label asp-for="Age" class="form-label"></label>
+                            <input asp-for="Age" class="form-control" placeholder="Enter age" />
+                            <span asp-validation-for="Age" class="text-danger"></span>
+                        </div>
+
+                        <!-- Phone Number Field -->
+                        <div class="mb-3">
+                            <label asp-for="PhoneNumber" class="form-label"></label>
+                            <input asp-for="PhoneNumber" class="form-control" placeholder="Enter phone number" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                        </div>
+
+                        <!-- Website Field (Optional) -->
+                        <div class="mb-3">
+                            <label asp-for="Website" class="form-label"></label>
+                            <input asp-for="Website" class="form-control" placeholder="https://example.com" />
+                            <span asp-validation-for="Website" class="text-danger"></span>
+                        </div>
+
+                        <!-- Divider for Password Section -->
+                        <hr class="my-4">
+                        <h5 class="mb-3">Change Password (Optional)</h5>
+                        <p class="text-muted small">Leave these fields blank if you don't want to change the password</p>
+
+                        <!-- New Password Field -->
+                        <div class="mb-3">
+                            <label asp-for="NewPassword" class="form-label"></label>
+                            <input asp-for="NewPassword" class="form-control" placeholder="Enter new password" />
+                            <span asp-validation-for="NewPassword" class="text-danger"></span>
+                            <small class="form-text text-muted">
+                                Password must be at least 6 characters
+                            </small>
+                        </div>
+
+                        <!-- Confirm New Password Field -->
+                        <div class="mb-3">
+                            <label asp-for="ConfirmNewPassword" class="form-label"></label>
+                            <input asp-for="ConfirmNewPassword" class="form-control" placeholder="Confirm new password" />
+                            <span asp-validation-for="ConfirmNewPassword" class="text-danger"></span>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-warning">
+                                <i class="bi bi-save"></i> Update User
+                            </button>
+                            <a asp-controller="User" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">
+                                Cancel
+                            </a>
+                            <a asp-controller="User" asp-action="List" class="btn btn-outline-secondary">
+                                Back to List
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Enable client-side validation -->
+    <partial name="_ValidationScriptsPartial" />
+}

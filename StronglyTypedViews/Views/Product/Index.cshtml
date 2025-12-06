@@ -1,0 +1,21 @@
+﻿@model IEnumerable<StronglyTypedViews.Models.Product>
+
+<h2>Product List</h2>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Action</th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Name</td>
+            <td>$@item.Price</td>
+            <td>@item.Quantity</td>
+            <td>@Html.ActionLink("Details", "Details", new { id = item.Id })</td>
+        </tr>
+    }
+</table>

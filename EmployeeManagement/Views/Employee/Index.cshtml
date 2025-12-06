@@ -1,0 +1,109 @@
+﻿@model List<Employee>
+
+<h2>Employee List</h2>
+
+@* TempData Messages *@
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["Success"]
+        <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        @TempData["Error"]
+        <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+}
+
+@* Search Form *@
+<div class="card mb-3">
+    <div class="card-body">
+        <form asp-action="Search" method="get" class="form-inline">
+            <input type="text" name="searchTerm" class="form-control mr-2"
+                   placeholder="Search by name or email" value="@ViewBag.SearchTerm" />
+
+            <select name="department" class="form-control mr-2">
+                <option value="">All Departments</option>
+                @foreach (var dept in ViewBag.Departments)
+                {
+                    <option value="@dept.Value"
+                            selected="@(dept.Value == ViewBag.SelectedDepartment)">
+                        @dept.Text
+                    </option>
+                }
+            </select>
+
+            <button type="submit" class="btn btn-primary">Search</button>
+            <a asp-action="Index" class="btn btn-secondary ml-2">Clear</a>
+        </form>
+    </div>
+</div>
+
+@* Add Button *@
+<a asp-action="Create" class="btn btn-success mb-3">
+    <i class="fas fa-plus"></i> Add New Employee
+</a>
+
+@* Employee Table *@
+<table class="table table-striped table-hover">
+    <thead class="thead-dark">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Salary</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Any())
+        {
+            @foreach (var employee in Model)
+            {
+                <tr>
+                    <td>@employee.Id</td>
+                    <td>@employee.Name</td>
+                    <td>@employee.Email</td>
+                    <td>@employee.Department</td>
+                    <td>@employee.Salary.ToString("C")</td>
+                    <td>
+                        @if (employee.IsActive)
+                        {
+                            <span class="badge badge-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-secondary">Inactive</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@employee.Id"
+                           class="btn btn-sm btn-info">Details</a>
+                        <a asp-action="Edit" asp-route-id="@employee.Id"
+                           class="btn btn-sm btn-warning">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@employee.Id"
+                           class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7" class="text-center">No employees found</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="alert alert-info">
+    <strong>Total Employees:</strong> @Model.Count |
+    <strong>Active:</strong> @Model.Count(e => e.IsActive) |
+    <strong>Inactive:</strong> @Model.Count(e => !e.IsActive)
+</div>

@@ -1,0 +1,84 @@
+﻿@model Dashboard
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container">
+    <h1 class="mb-4">Dashboard with Partial Views</h1>
+
+    <!-- Statistics Section -->
+    <div class="stats-container">
+        <div class="stat-box">
+            <h3>Total Orders</h3>
+            <p class="stat-number">@Model.TotalOrders</p>
+        </div>
+        <div class="stat-box">
+            <h3>Total Revenue</h3>
+            <p class="stat-number">$@Model.TotalRevenue.ToString("N2")</p>
+        </div>
+    </div>
+
+    <!-- Method 1: Html.PartialAsync() -->
+    <div class="section">
+        <h2>Products List (Using Html.PartialAsync)</h2>
+        <p class="text-muted">This demonstrates inline partial view rendering</p>
+        @await Html.PartialAsync("_ProductList", Model.Products)
+    </div>
+
+    <!-- Method 2: Partial Tag Helper -->
+    <div class="section">
+        <h2>Customers List (Using Partial Tag Helper)</h2>
+        <p class="text-muted">This uses the modern tag helper syntax</p>
+        <partial name="_CustomerList" model="Model.Customers" />
+    </div>
+
+    <!-- Method 3: View Component -->
+    <div class="section">
+        <h2>Products via View Component</h2>
+        <p class="text-muted">This calls a ViewComponent with its own logic</p>
+        @await Component.InvokeAsync("Products")
+    </div>
+
+    <!-- Method 4: AJAX Partial View Loading -->
+    <div class="section">
+        <h2>Load Product Details Dynamically (AJAX)</h2>
+        <p class="text-muted">Click buttons to load details dynamically without page refresh</p>
+        <div class="mb-3">
+            <button class="btn btn-primary" onclick="loadProductDetails(1)">Load Laptop Details</button>
+            <button class="btn btn-primary" onclick="loadProductDetails(2)">Load Phone Details</button>
+            <button class="btn btn-primary" onclick="loadProductDetails(3)">Load Desk Details</button>
+        </div>
+        <div id="productDetailsArea"></div>
+    </div>
+
+    <!-- Method 5: Partial without Model -->
+    <div class="section">
+        <h2>Reusable Footer Component</h2>
+        <p class="text-muted">This partial view doesn't need a model</p>
+        @await Html.PartialAsync("_Footer")
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function loadProductDetails(productId) {
+            const url = '@Url.Action("ProductDetails", "Home")';
+
+            fetch(`${url}?id=${productId}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Product not found');
+                    }
+                    return response.text();
+                })
+                .then(html => {
+                    const container = document.getElementById('productDetailsArea');
+                    container.innerHTML = html;
+                    container.style.display = 'block';
+                })
+                .catch(error => {
+                    alert('Error loading product details: ' + error.message);
+                });
+        }
+    </script>
+}

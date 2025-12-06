@@ -1,0 +1,45 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace ValidationDemo.Models
+{
+   
+    public class EditUserModel
+    {
+        public int Id { get; set; }
+
+        [Required(ErrorMessage = "Username is required")]
+        [StringLength(10, MinimumLength = 3, ErrorMessage = "Username length must be within 3 to 10 characters")]
+        [Display(Name = "User Name")]
+        public string Username { get; set; }
+
+        [Required(ErrorMessage = "Email field must not be empty")]
+        [EmailAddress(ErrorMessage = "Invalid Email Address")]
+        [Display(Name = "Email Address")]
+        public string Email { get; set; }
+
+        [Required(ErrorMessage = "Age field is mandatory")]
+        [Range(18, 100, ErrorMessage = "Age must be between 18 and 100 years")]
+        [Display(Name = "Age")]
+        public int Age { get; set; }
+
+        [Required(ErrorMessage = "Phone Number must be filled")]
+        [Phone(ErrorMessage = "Invalid mobile number")]
+        [Display(Name = "Mobile Number")]
+        public string PhoneNumber { get; set; }
+
+        [Url(ErrorMessage = "Invalid Url")]
+        [Display(Name = "Website(Optional)")]
+        public string? Website { get; set; }
+
+        // Password change fields (optional - leave blank to keep current password)
+        [DataType(DataType.Password)]
+        [Display(Name = "New Password (leave blank to keep current)")]
+        [StringLength(12, MinimumLength = 6, ErrorMessage = "Password must be atleast 6 characters")]
+        public string? NewPassword { get; set; }
+
+        [DataType(DataType.Password)]
+        [Compare("NewPassword", ErrorMessage = "Passwords must match")]
+        [Display(Name = "Confirm New Password")]
+        public string? ConfirmNewPassword { get; set; }
+    }
+}

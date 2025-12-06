@@ -1,0 +1,154 @@
+﻿@* Views/Home/Index.cshtml *@
+@{
+    ViewData["Title"] = "Service Lifetime Demo";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            padding-bottom: 50px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #555;
+            margin-top: 30px;
+        }
+
+        .service-box {
+            background-color: #f8f9fa;
+            border-left: 4px solid #007bff;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .transient {
+            border-left-color: #28a745;
+        }
+
+        .scoped {
+            border-left-color: #ffc107;
+        }
+
+        .singleton {
+            border-left-color: #dc3545;
+        }
+
+        .guid {
+            font-family: 'Courier New', monospace;
+            color: #0066cc;
+            font-weight: bold;
+        }
+
+        .explanation {
+            background-color: #e7f3ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .nav-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+            .nav-button:hover {
+                background-color: #0056b3;
+            }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Service Lifetime Demonstration</h1>
+
+        <div class="explanation">
+            <strong>Understanding Service Lifetimes:</strong>
+            <ul>
+                <li><strong>Transient:</strong> Created each time they are requested. Different instances every time.</li>
+                <li><strong>Scoped:</strong> Created once per request. Same instance within a single request.</li>
+                <li><strong>Singleton:</strong> Created once for the application lifetime. Always the same instance.</li>
+            </ul>
+            <p><em>Refresh the page to see how the IDs change!</em></p>
+        </div>
+
+        <h2>Direct Controller Injection</h2>
+
+        <div class="service-box transient">
+            <h3>Transient Services (Green)</h3>
+            <p>First Injection: <span class="guid">@ViewBag.Transient1</span></p>
+            <p>Second Injection: <span class="guid">@ViewBag.Transient2</span></p>
+            <p><strong>Result:</strong> Different IDs - New instance each time!</p>
+        </div>
+
+        <div class="service-box scoped">
+            <h3>Scoped Services (Yellow)</h3>
+            <p>First Injection: <span class="guid">@ViewBag.Scoped1</span></p>
+            <p>Second Injection: <span class="guid">@ViewBag.Scoped2</span></p>
+            <p><strong>Result:</strong> Same IDs - Same instance within this request!</p>
+        </div>
+
+        <div class="service-box singleton">
+            <h3>Singleton Services (Red)</h3>
+            <p>First Injection: <span class="guid">@ViewBag.Singleton1</span></p>
+            <p>Second Injection: <span class="guid">@ViewBag.Singleton2</span></p>
+            <p><strong>Result:</strong> Same IDs - Always the same instance! (Even after refresh)</p>
+        </div>
+
+        <h2>Services Injected into OperationService</h2>
+
+        <div class="service-box transient">
+            <h3>Transient Service in OperationService</h3>
+            <p>Operation Service Transient: <span class="guid">@ViewBag.OperationTransient</span></p>
+            <p><strong>Note:</strong> Different from controller's transient services above!</p>
+        </div>
+
+        <div class="service-box scoped">
+            <h3>Scoped Service in OperationService</h3>
+            <p>Operation Service Scoped: <span class="guid">@ViewBag.OperationScoped</span></p>
+            <p><strong>Note:</strong> Same as controller's scoped services above!</p>
+        </div>
+
+        <div class="service-box singleton">
+            <h3>Singleton Service in OperationService</h3>
+            <p>Operation Service Singleton: <span class="guid">@ViewBag.OperationSingleton</span></p>
+            <p><strong>Note:</strong> Same as controller's singleton services above!</p>
+        </div>
+
+        <a href="/Home/Products" class="nav-button">View Products (Database Demo)</a>
+    </div>
+</body>
+</html>
