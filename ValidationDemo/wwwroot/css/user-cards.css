@@ -1,0 +1,421 @@
+﻿/* User Cards Styles */
+/* File: wwwroot/css/user-cards.css */
+
+.users-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+    .users-header h2 {
+        margin: 0;
+        color: #1f2937;
+        font-size: 28px;
+        font-weight: 600;
+    }
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Search Box */
+.search-box {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 12px 40px 12px 45px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+    .search-input:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    font-size: 18px;
+}
+
+.search-clear {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #9ca3af;
+    font-size: 20px;
+    cursor: pointer;
+    display: none;
+}
+
+    .search-clear:hover {
+        color: #ef4444;
+    }
+
+/* Cards Grid */
+.users-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+/* User Card */
+.user-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 25px;
+    transition: all 0.3s ease;
+    border: 1px solid #e5e7eb;
+    position: relative;
+    overflow: hidden;
+}
+
+    .user-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        border-color: #3b82f6;
+    }
+
+/* Card Header */
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* User Avatar */
+.user-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 600;
+    color: white;
+    flex-shrink: 0;
+    position: relative;
+}
+
+/* Avatar Colors based on first letter */
+.avatar-bg-1 {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.avatar-bg-2 {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.avatar-bg-3 {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.avatar-bg-4 {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.avatar-bg-5 {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+.avatar-bg-6 {
+    background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+}
+
+.avatar-bg-7 {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+.avatar-bg-8 {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+}
+
+.avatar-bg-9 {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+}
+
+.avatar-bg-0 {
+    background: linear-gradient(135deg, #ff6e7f 0%, #bfe9ff 100%);
+}
+
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* User Info */
+.user-info {
+    flex: 1;
+}
+
+.user-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+    margin: 0 0 5px 0;
+}
+
+.user-id {
+    font-size: 12px;
+    color: #9ca3af;
+    font-weight: 500;
+}
+
+/* Status Badge */
+.status-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-active {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.status-deleted {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+/* Card Body */
+.card-body {
+    margin-bottom: 20px;
+}
+
+.info-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.info-icon {
+    width: 20px;
+    color: #6b7280;
+    font-size: 16px;
+}
+
+.info-label {
+    color: #6b7280;
+    font-weight: 500;
+    min-width: 60px;
+}
+
+.info-value {
+    color: #1f2937;
+    flex: 1;
+    font-weight: 500;
+}
+
+    .info-value a {
+        color: #3b82f6;
+        text-decoration: none;
+    }
+
+        .info-value a:hover {
+            text-decoration: underline;
+        }
+
+/* Card Footer */
+.card-footer {
+    display: flex;
+    gap: 8px;
+    padding-top: 15px;
+    border-top: 1px solid #e5e7eb;
+}
+
+    .card-footer .btn {
+        flex: 1;
+        padding: 8px 12px;
+        font-size: 13px;
+        font-weight: 500;
+        border-radius: 6px;
+        transition: all 0.2s ease;
+    }
+
+        .card-footer .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.empty-icon {
+    font-size: 64px;
+    color: #d1d5db;
+    margin-bottom: 20px;
+}
+
+.empty-state h3 {
+    color: #4b5563;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: #9ca3af;
+    margin-bottom: 25px;
+}
+
+/* User Count */
+.user-count {
+    display: inline-block;
+    background: #f3f4f6;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #4b5563;
+    margin-bottom: 20px;
+}
+
+    .user-count strong {
+        color: #1f2937;
+        font-size: 18px;
+    }
+
+/* No Results */
+.no-results {
+    text-align: center;
+    padding: 40px;
+    background: #fef3c7;
+    border-radius: 10px;
+    border: 2px dashed #fbbf24;
+}
+
+.no-results-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.no-results h4 {
+    color: #92400e;
+    margin-bottom: 8px;
+}
+
+.no-results p {
+    color: #b45309;
+    margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .users-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .users-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header-actions {
+        width: 100%;
+    }
+
+        .header-actions .btn {
+            flex: 1;
+        }
+
+    .user-card {
+        padding: 20px;
+    }
+
+    .card-footer {
+        flex-direction: column;
+    }
+
+        .card-footer .btn {
+            width: 100%;
+        }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .users-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1400px) {
+    .users-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Animation for card appearing */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.user-card {
+    animation: fadeInUp 0.4s ease-out;
+}
+
+    /* Stagger animation for cards */
+    .user-card:nth-child(1) {
+        animation-delay: 0.05s;
+    }
+
+    .user-card:nth-child(2) {
+        animation-delay: 0.1s;
+    }
+
+    .user-card:nth-child(3) {
+        animation-delay: 0.15s;
+    }
+
+    .user-card:nth-child(4) {
+        animation-delay: 0.2s;
+    }
+
+    .user-card:nth-child(5) {
+        animation-delay: 0.25s;
+    }
+
+    .user-card:nth-child(6) {
+        animation-delay: 0.3s;
+    }

@@ -4,92 +4,202 @@
     ViewData["Title"] = "Deleted Users";
 }
 
-<div class="container mt-5">
-    <div class="row">
-        <div class="col-12">
-            <div class="card shadow">
-                <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
-                    <h3 class="mb-0">Deleted Users</h3>
-                    <a asp-controller="User" asp-action="List" class="btn btn-light btn-sm">
-                        Back to Active Users
-                    </a>
-                </div>
-                <div class="card-body">
-                    @if (TempData["SuccessMessage"] != null)
-                    {
-                        <div class="alert alert-success alert-dismissible fade show" role="alert">
-                            @TempData["SuccessMessage"]
-                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                        </div>
-                    }
-
-                    @if (Model.Any())
-                    {
-                        <div class="alert alert-info">
-                            <strong>Note:</strong> These users have been marked as inactive. You can restore them by clicking the "Restore" button.
-                        </div>
-
-                        <div class="table-responsive">
-                            <table class="table table-hover">
-                                <thead class="table-light">
-                                    <tr>
-                                        <th>ID</th>
-                                        <th>Username</th>
-                                        <th>Email</th>
-                                        <th>Age</th>
-                                        <th>Phone Number</th>
-                                        <th>Deleted Date</th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach (var user in Model)
-                                    {
-                                        <tr class="table-secondary">
-                                            <td>@user.Id</td>
-                                            <td><del>@user.Username</del></td>
-                                            <td><del>@user.Email</del></td>
-                                            <td>@user.Age</td>
-                                            <td>@user.PhoneNumber</td>
-                                            <td>
-                                                @if (user.DeletedAt.HasValue)
-                                                {
-                                                    @user.DeletedAt.Value.ToString("MMM dd, yyyy")
-                                                }
-                                                else
-                                                {
-                                                    <span class="text-muted">N/A</span>
-                                                }
-                                            </td>
-                                            <td>
-                                                <form asp-controller="User" asp-action="Restore" asp-route-id="@user.Id" method="post" style="display: inline;">
-                                                    <button type="submit" class="btn btn-sm btn-success"
-                                                            onclick="return confirm('Are you sure you want to restore this user?');">
-                                                        <i class="bi bi-arrow-counterclockwise"></i> Restore
-                                                    </button>
-                                                </form>
-                                            </td>
-                                        </tr>
-                                    }
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="mt-3">
-                            <p class="text-muted">Total Deleted Users: <strong>@Model.Count()</strong></p>
-                        </div>
-                    }
-                    else
-                    {
-                        <div class="alert alert-success text-center">
-                            <h5>No deleted users</h5>
-                            <p>All users are currently active!</p>
-                            <a asp-controller="User" asp-action="List" class="btn btn-primary">
-                                View Active Users
-                            </a>
-                        </div>
-                    }
-                </div>
-            </div>
+<div class="container mt-4">
+    <!-- Header -->
+    <div class="users-header">
+        <h2>🗑️ Deleted Users</h2>
+        <div class="header-actions">
+            <a asp-controller="User" asp-action="List" class="btn btn-primary">
+                ⬅️ Back to Active Users
+            </a>
         </div>
     </div>
+
+    @if (Model.Any())
+    {
+        <!-- Info Alert -->
+        <div class="alert alert-info" role="alert">
+            <strong>ℹ️ Note:</strong> These users have been marked as inactive. You can restore them by clicking the "Restore" button.
+        </div>
+
+        <!-- Search Box -->
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text"
+                   id="searchInput"
+                   class="search-input"
+                   placeholder="Search deleted users..." />
+            <button id="clearSearch" class="search-clear">×</button>
+        </div>
+
+        <!-- User Count -->
+        <div class="user-count">
+            Total Deleted Users: <strong id="userCount">@Model.Count()</strong>
+        </div>
+
+        <!-- Users Grid -->
+        <div class="users-grid" id="usersGrid">
+            @foreach (var user in Model)
+            {
+                <div class="user-card" data-user-info="@user.Username.ToLower() @user.Email.ToLower() @user.PhoneNumber">
+                    <!-- Status Badge -->
+                    <span class="status-badge status-deleted">Deleted</span>
+
+                    <!-- Card Header -->
+                    <div class="card-header">
+                        <div class="user-avatar @GetAvatarClass(user.Username)" style="opacity: 0.6;">
+                            @user.Username.Substring(0, 1).ToUpper()
+                        </div>
+                        <div class="user-info">
+                            <h3 class="user-name" style="text-decoration: line-through; opacity: 0.7;">@user.Username</h3>
+                            <p class="user-id">ID: #@user.Id</p>
+                        </div>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="card-body" style="opacity: 0.8;">
+                        <div class="info-row">
+                            <span class="info-icon">📧</span>
+                            <span class="info-label">Email:</span>
+                            <span class="info-value">
+                                <del>@user.Email</del>
+                            </span>
+                        </div>
+
+                        <div class="info-row">
+                            <span class="info-icon">📱</span>
+                            <span class="info-label">Phone:</span>
+                            <span class="info-value">@user.PhoneNumber</span>
+                        </div>
+
+                        <div class="info-row">
+                            <span class="info-icon">🎂</span>
+                            <span class="info-label">Age:</span>
+                            <span class="info-value">@user.Age years</span>
+                        </div>
+
+                        <div class="info-row">
+                            <span class="info-icon">🗑️</span>
+                            <span class="info-label">Deleted:</span>
+                            <span class="info-value">
+                                @if (user.DeletedAt.HasValue)
+                                {
+                                    @user.DeletedAt.Value.ToString("MMM dd, yyyy")
+                                }
+                                else
+                                {
+                                    <span class="text-muted">N/A</span>
+                                }
+                            </span>
+                        </div>
+
+                        <div class="info-row">
+                            <span class="info-icon">📅</span>
+                            <span class="info-label">Joined:</span>
+                            <span class="info-value">@user.CreatedAt.ToString("MMM dd, yyyy")</span>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer -->
+                    <div class="card-footer">
+                        <form asp-controller="User"
+                              asp-action="Restore"
+                              asp-route-id="@user.Id"
+                              method="post"
+                              style="width: 100%;"
+                              onsubmit="return confirm('Are you sure you want to restore this user?');">
+                            <button type="submit" class="btn btn-sm btn-success" style="width: 100%;">
+                                ♻️ Restore User
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- No Results Message -->
+        <div id="noResults" class="no-results" style="display: none;">
+            <div class="no-results-icon">🔍</div>
+            <h4>No users found</h4>
+            <p>Try adjusting your search terms</p>
+        </div>
+    }
+    else
+    {
+        <!-- Empty State -->
+        <div class="empty-state">
+            <div class="empty-icon">✅</div>
+            <h3>No deleted users</h3>
+            <p>All users are currently active! Great job maintaining your user base.</p>
+            <a asp-controller="User" asp-action="List" class="btn btn-primary btn-lg">
+                👁️ View Active Users
+            </a>
+        </div>
+    }
 </div>
+
+@functions {
+    string GetAvatarClass(string username)
+    {
+        if (string.IsNullOrEmpty(username)) return "avatar-bg-0";
+        var firstChar = char.ToUpper(username[0]);
+        var classNumber = (firstChar - 'A') % 10;
+        return $"avatar-bg-{classNumber}";
+    }
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            const searchInput = $('#searchInput');
+            const clearButton = $('#clearSearch');
+            const userCards = $('.user-card');
+            const noResults = $('#noResults');
+            const userCount = $('#userCount');
+
+            // Search functionality
+            searchInput.on('input', function () {
+                const searchTerm = $(this).val().toLowerCase();
+                let visibleCount = 0;
+
+                if (searchTerm.length > 0) {
+                    clearButton.show();
+                } else {
+                    clearButton.hide();
+                }
+
+                userCards.each(function () {
+                    const userInfo = $(this).data('user-info');
+                    if (userInfo.includes(searchTerm)) {
+                        $(this).fadeIn(200);
+                        visibleCount++;
+                    } else {
+                        $(this).fadeOut(200);
+                    }
+                });
+
+                // Update count
+                userCount.text(visibleCount);
+
+                // Show/hide no results message
+                if (visibleCount === 0 && searchTerm.length > 0) {
+                    noResults.fadeIn(200);
+                } else {
+                    noResults.fadeOut(200);
+                }
+            });
+
+            // Clear search
+            clearButton.on('click', function () {
+                searchInput.val('').trigger('input');
+            });
+
+            // Press ESC to clear search
+            searchInput.on('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    searchInput.val('').trigger('input');
+                }
+            });
+        });
+    </script>
+}
