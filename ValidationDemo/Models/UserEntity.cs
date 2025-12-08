@@ -3,7 +3,6 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ValidationDemo.Models
 {
-    // Separate Entity class for database - keeps UserRegistrationModel unchanged
     [Table("Users")]
     public class UserEntity
     {
@@ -24,14 +23,30 @@ namespace ValidationDemo.Models
         public string PasswordHash { get; set; }
 
         [Required]
+        public DateTime DateOfBirth { get; set; }
+
+        [Required]
         public int Age { get; set; }
+
+        [Required]
+        [MaxLength(10)]
+        public string Gender { get; set; }
 
         [Required]
         [MaxLength(20)]
         public string PhoneNumber { get; set; }
 
+        [Required]
+        [MaxLength(100)]
+        public string Country { get; set; }
+
         [MaxLength(200)]
         public string Website { get; set; }
+
+        
+        //public bool AcceptTerms { get; set; }
+
+        public bool SubscribeNewsletter { get; set; }
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
@@ -39,6 +54,7 @@ namespace ValidationDemo.Models
 
         [Required]
         public bool IsActive { get; internal set; } = true;
+
         public DateTime? DeletedAt { get; set; }
     }
 }

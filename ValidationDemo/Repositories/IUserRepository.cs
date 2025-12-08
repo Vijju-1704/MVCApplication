@@ -14,7 +14,8 @@ namespace ValidationDemo.Repositories
         // Check operations
         Task<bool> UsernameExistsAsync(string username, int? excludeUserId = null);
         Task<bool> EmailExistsAsync(string email, int? excludeUserId = null);
-
+        //Task<bool> UserExistsAsync();
+        //Task<bool> UserExistsAsync(UserEntity user, int? excludeUserId = null);
         // CRUD operations
         Task<UserEntity> CreateUserAsync(UserEntity user);
         Task<UserEntity> UpdateUserAsync(UserEntity user);
@@ -23,5 +24,6 @@ namespace ValidationDemo.Repositories
 
         // Save changes
         Task<bool> SaveChangesAsync();
+        Task<bool> UserExistsAsync(EditUserModel model, int id);
     }
 }

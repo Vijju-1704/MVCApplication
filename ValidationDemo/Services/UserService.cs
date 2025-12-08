@@ -7,43 +7,49 @@ namespace ValidationDemo.Services
 {
     public class UserService : IUserService
     {
-        private readonly IUserRepository _userRepository;
+        private readonly IUserRepository UserRepository;
 
         public UserService(IUserRepository userRepository)
         {
-            _userRepository = userRepository;
+            UserRepository = userRepository;
         }
 
         // Register new user
         public async Task<(bool Success, string Message, UserEntity? User)> RegisterUserAsync(UserRegistrationModel model)
         {
+
             // Check if username exists
-            if (await _userRepository.UsernameExistsAsync(model.Username))
+            if (await UserRepository.UsernameExistsAsync(model.Username))
             {
                 return (false, "Username already exists", null);
             }
 
             // Check if email exists
-            if (await _userRepository.EmailExistsAsync(model.Email))
+            if (await UserRepository.EmailExistsAsync(model.Email))
             {
                 return (false, "Email already exists", null);
             }
 
-            // Create user entity
+            // Create user entity with ALL new fields
             var user = new UserEntity
             {
                 Username = model.Username,
                 Email = model.Email,
                 PasswordHash = HashPassword(model.Password),
+                DateOfBirth = model.DateOfBirth,
                 Age = model.Age,
+                Gender = model.Gender,
                 PhoneNumber = model.PhoneNumber,
+                Country = model.Country,
                 Website = model.Website ?? string.Empty,
+                //AcceptTerms = model.AcceptTerms,
+                SubscribeNewsletter = model.SubscribeNewsletter,
                 CreatedAt = DateTime.UtcNow,
                 IsActive = true
             };
 
             // Save to database
-            var createdUser = await _userRepository.CreateUserAsync(user);
+            var createdUser = await UserRepository.CreateUserAsync(user);
 
             return (true, $"User {model.Username} registered successfully", createdUser);
         }
@@ -52,31 +58,38 @@ namespace ValidationDemo.Services
         public async Task<(bool Success, string Message, UserEntity? User)> UpdateUserAsync(EditUserModel model)
         {
             // Get user
-            var user = await _userRepository.GetByIdAsync(model.Id);
+            var user = await UserRepository.GetByIdAsync(model.Id);
 
-            if (user == null || !user.IsActive)
+            if (user?.IsActive != true)
             {
                 return (false, "User not found", null);
             }
-
+            //if (await UserRepository.UserExistsAsync(model, model.Id))
+            //{
+            //    return (false, "User already exists", null);
+            //}
             // Check username availability (excluding current user)
-            if (await _userRepository.UsernameExistsAsync(model.Username, model.Id))
+            if (await UserRepository.UsernameExistsAsync(model.Username, model.Id))
             {
                 return (false, "Username already exists", null);
             }
 
             // Check email availability (excluding current user)
-            if (await _userRepository.EmailExistsAsync(model.Email, model.Id))
+            if (await UserRepository.EmailExistsAsync(model.Email, model.Id))
             {
                 return (false, "Email already exists", null);
             }
 
-            // Update properties
+            // Update ALL properties including new fields
             user.Username = model.Username;
             user.Email = model.Email;
+            user.DateOfBirth = model.DateOfBirth;
             user.Age = model.Age;
+            user.Gender = model.Gender;
             user.PhoneNumber = model.PhoneNumber;
+            user.Country = model.Country;
             user.Website = model.Website ?? string.Empty;
+            user.SubscribeNewsletter = model.SubscribeNewsletter;
 
             // Update password if provided
             if (!string.IsNullOrWhiteSpace(model.NewPassword))
@@ -85,7 +98,7 @@ namespace ValidationDemo.Services
             }
 
             // Save changes
-            var updatedUser = await _userRepository.UpdateUserAsync(user);
+            var updatedUser = await UserRepository.UpdateUserAsync(user);
 
             return (true, $"User {model.Username} updated successfully", updatedUser);
         }
@@ -93,25 +106,25 @@ namespace ValidationDemo.Services
         // Get user by ID
         public async Task<UserEntity> GetUserByIdAsync(int id)
         {
-            return await _userRepository.GetByIdAsync(id);
+            return await UserRepository.GetByIdAsync(id);
         }
 
         // Get all active users
         public async Task<IEnumerable<UserEntity>> GetAllActiveUsersAsync()
         {
-            return await _userRepository.GetAllActiveUsersAsync();
+            return await UserRepository.GetAllActiveUsersAsync();
         }
 
         // Get all deleted users
         public async Task<IEnumerable<UserEntity>> GetAllDeletedUsersAsync()
         {
-            return await _userRepository.GetAllDeletedUsersAsync();
+            return await UserRepository.GetAllDeletedUsersAsync();
         }
 
         // Soft delete user
         public async Task<(bool Success, string Message)> DeleteUserAsync(int id)
         {
-            var user = await _userRepository.GetByIdAsync(id);
+            var user = await UserRepository.GetByIdAsync(id);
 
             if (user == null)
             {
@@ -123,7 +136,7 @@ namespace ValidationDemo.Services
                 return (false, "User is already deleted");
             }
 
-            var success = await _userRepository.SoftDeleteUserAsync(id);
+            var success = await UserRepository.SoftDeleteUserAsync(id);
 
             if (success)
             {
@@ -136,7 +149,7 @@ namespace ValidationDemo.Services
         // Restore deleted user
         public async Task<(bool Success, string Message)> RestoreUserAsync(int id)
         {
-            var user = await _userRepository.GetByIdAsync(id);
+            var user = await UserRepository.GetByIdAsync(id);
 
             if (user == null)
             {
@@ -148,7 +161,7 @@ namespace ValidationDemo.Services
                 return (false, "User is not deleted");
             }
 
-            var success = await _userRepository.RestoreUserAsync(id);
+            var success = await UserRepository.RestoreUserAsync(id);
 
             if (success)
             {
@@ -166,7 +179,7 @@ namespace ValidationDemo.Services
                 return (false, "Username is required");
             }
 
-            if (await _userRepository.UsernameExistsAsync(username, excludeUserId))
+            if (await UserRepository.UsernameExistsAsync(username, excludeUserId))
             {
                 return (false, "Username already exists");
             }
@@ -182,7 +195,7 @@ namespace ValidationDemo.Services
                 return (false, "Email is required");
             }
 
-            if (await _userRepository.EmailExistsAsync(email, excludeUserId))
+            if (await UserRepository.EmailExistsAsync(email, excludeUserId))
             {
                 return (false, "Email already exists");
             }

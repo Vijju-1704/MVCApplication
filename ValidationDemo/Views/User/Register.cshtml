@@ -1,130 +1,192 @@
 ﻿@model ValidationDemo.Models.UserRegistrationModel
 
 @{
-	ViewData["Title"] = "User Registration";
+    ViewData["Title"] = "User Registration";
 }
 
 <div class="container mt-5">
-	<div class="row justify-content-center">
-		<div class="col-md-8">
-			<div class="card shadow">
-				<div class="card-header bg-primary text-white">
-					<h3 class="mb-0">User Registration</h3>
-				</div>
-				<div class="card-body">
-					@if (ViewBag.Referral != null)
-					{
-						<div class="alert alert-info">
-							@ViewBag.Referral
-						</div>
-					}
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">User Registration</h3>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.Referral != null)
+                    {
+                        <div class="alert alert-info">
+                            @ViewBag.Referral
+                        </div>
+                    }
 
-					<!-- Validation Summary -->
-					@* <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div> *@
-					@if (!ViewData.ModelState.IsValid)
-					{
-						<div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
-					}
+                    <!-- Validation Summary -->
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
+                    }
 
+                    <form asp-controller="User" asp-action="Register" method="post">
+                        <!-- Username Field -->
+                        <div class="mb-3">
+                            <label asp-for="Username" class="form-label"></label>
+                            <input asp-for="Username" class="form-control" placeholder="Enter username" />
+                            <span asp-validation-for="Username" class="text-danger"></span>
+                        </div>
 
-					<form asp-controller="User" asp-action="Register" method="post">
-						<!-- Username Field -->
-						<div class="mb-3">
-							<label asp-for="Username" class="form-label"></label>
-							<input asp-for="Username" class="form-control" placeholder="Enter username" />
-							<span asp-validation-for="Username" class="text-danger"></span>
-						</div>
+                        <!-- Email Field -->
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" placeholder="Enter email" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
 
-						<!-- Email Field -->
-						<div class="mb-3">
-							<label asp-for="Email" class="form-label"></label>
-							<input asp-for="Email" class="form-control" placeholder="Enter email" />
-							<span asp-validation-for="Email" class="text-danger"></span>
-						</div>
+                        <!-- Password Field -->
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label"></label>
+                            <input asp-for="Password" class="form-control" placeholder="Enter password" />
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                            <small class="form-text text-muted">
+                                Password must be at least 6 characters
+                            </small>
+                        </div>
 
-						<!-- Password Field -->
-						<div class="mb-3">
-							<label asp-for="Password" class="form-label"></label>
-							<input asp-for="Password" class="form-control" placeholder="Enter password" />
-							<span asp-validation-for="Password" class="text-danger"></span>
-							<small class="form-text text-muted">
-								Password must be at least 6 characters
-							</small>
-						</div>
+                        <!-- Confirm Password Field -->
+                        <div class="mb-3">
+                            <label asp-for="ConfirmPassword" class="form-label"></label>
+                            <input asp-for="ConfirmPassword" class="form-control" placeholder="Confirm password" />
+                            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                        </div>
 
-						<!-- Confirm Password Field -->
-						<div class="mb-3">
-							<label asp-for="ConfirmPassword" class="form-label"></label>
-							<input asp-for="ConfirmPassword" class="form-control" placeholder="Confirm password" />
-							<span asp-validation-for="ConfirmPassword" class="text-danger"></span>
-						</div>
+                        <!-- Date of Birth Field (Date Picker) -->
+                        <div class="mb-3">
+                            <label asp-for="DateOfBirth" class="form-label"></label>
+                            <input asp-for="DateOfBirth"
+                                   class="form-control"
+                                   type="date"
+                                   max="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                                   <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                        </div>
 
-						<!-- Age Field -->
-						<div class="mb-3">
-							<label asp-for="Age" class="form-label"></label>
-							<input asp-for="Age" class="form-control" placeholder="Enter age" />
-							<span asp-validation-for="Age" class="text-danger"></span>
-						</div>
+                        <!-- Age Field -->
+                        <div class="mb-3">
+                            <label asp-for="Age" class="form-label"></label>
+                            <input asp-for="Age" class="form-control" placeholder="Enter age" min="0" />
+                            <span asp-validation-for="Age" class="text-danger"></span>
+                        </div>
 
-						<!-- Phone Number Field -->
-						<div class="mb-3">
-							<label asp-for="PhoneNumber" class="form-label"></label>
-							<input asp-for="PhoneNumber" class="form-control" placeholder="Enter phone number" />
-							<span asp-validation-for="PhoneNumber" class="text-danger"></span>
-						</div>
+                        <!-- Gender Field (Radio Buttons) -->
+                        <div class="mb-3">
+                            <label class="form-label">@Html.DisplayNameFor(m => m.Gender)</label>
+                            <div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" asp-for="Gender" value="Male" id="genderMale" />
+                                    <label class="form-check-label" for="genderMale">Male</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" asp-for="Gender" value="Female" id="genderFemale" />
+                                    <label class="form-check-label" for="genderFemale">Female</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" asp-for="Gender" value="Other" id="genderOther" />
+                                    <label class="form-check-label" for="genderOther">Other</label>
+                                </div>
+                            </div>
+                            <span asp-validation-for="Gender" class="text-danger d-block"></span>
+                        </div>
 
-						<!-- Website Field (Optional) -->
-						<div class="mb-3">
-							<label asp-for="Website" class="form-label"></label>
-							<input asp-for="Website" class="form-control" placeholder="https://example.com" />
-							<span asp-validation-for="Website" class="text-danger"></span>
-						</div>
+                        <!-- Phone Number Field -->
+                        <div class="mb-3">
+                            <label asp-for="PhoneNumber" class="form-label"></label>
+                            <input asp-for="PhoneNumber" class="form-control" placeholder="Enter phone number" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                        </div>
 
-						<!-- Accept Terms Checkbox -->
-						@* <div class="mb-3 form-check">
+                        <!-- Country Field (Dropdown) -->
+                        <div class="mb-3">
+                            <label asp-for="Country" class="form-label"></label>
+                            <select asp-for="Country" class="form-control form-select">
+                                <option value="">-- Select Country --</option>
+                                <option value="India">India</option>
+                                <option value="USA">United States</option>
+                                <option value="UK">United Kingdom</option>
+                                <option value="Canada">Canada</option>
+                                <option value="Australia">Australia</option>
+                                <option value="Germany">Germany</option>
+                                <option value="France">France</option>
+                                <option value="Japan">Japan</option>
+                                <option value="China">China</option>
+                                <option value="Brazil">Brazil</option>
+                            </select>
+                            <span asp-validation-for="Country" class="text-danger"></span>
+                        </div>
+
+                        <!-- Website Field (Optional) -->
+                        <div class="mb-3">
+                            <label asp-for="Website" class="form-label"></label>
+                            <input asp-for="Website" class="form-control" placeholder="https://example.com" />
+                            <span asp-validation-for="Website" class="text-danger"></span>
+                        </div>
+
+                        <!-- Accept Terms Checkbox (Required) -->
+                        @* <div class="mb-3 form-check">
                             <input asp-for="AcceptTerms" class="form-check-input" type="checkbox" />
                             <label asp-for="AcceptTerms" class="form-check-label"></label>
                             <span asp-validation-for="AcceptTerms" class="text-danger d-block"></span>
                         </div> *@
 
-						<!-- Submit Button -->
-						<div class="d-grid gap-2">
-							<button type="submit" class="btn btn-primary btn-lg">Register</button>
-						</div>
-					</form>
-				</div>
-			</div>
-		</div>
-	</div>
+                        <!-- Subscribe Newsletter Checkbox (Optional) -->
+                        <div class="mb-3 form-check">
+                            <input asp-for="SubscribeNewsletter" class="form-check-input" type="checkbox" />
+                            <label asp-for="SubscribeNewsletter" class="form-check-label"></label>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Register</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 @section Scripts {
-	<!-- Enable client-side validation -->
-	<partial name="_ValidationScriptsPartial" />
-	<script src="~/js/alphanumeric-validator.js"></script>
-	<script src="~/js/custom-validation.js" asp-append-version="true"></script>
-	<script src="~/js/custom-validation1.js" asp-append-version="true"></script>
-	<script>
-		$(document).ready(function () {
-			// Apply Indian phone validation
-			$('#PhoneNumber').rules('add', {
-				indianphone: true
-			});
-			$(document).ready(function () {
-			// Apply custom email validation
-			$('#Email').rules('add', {
-				customemail: true
-			});
+    <!-- Enable client-side validation -->
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/alphanumeric-validator.js"></script>
+    <script src="~/js/custom-validation.js" asp-append-version="true"></script>
+    <script src="~/js/custom-validation1.js" asp-append-version="true"></script>
+    <script>
+        $(document).ready(function () {
+            // Apply Indian phone validation
+            $('#PhoneNumber').rules('add', {
+                indianphone: true
+            });
 
-			// Optional: Restrict input to numbers only
-			$('#PhoneNumber').on('keypress', function (e) {
-				if (e.which < 48 || e.which > 57) {
-					e.preventDefault();
-				}
-			});
-			 $('#Email').on('blur', function () {
-				$(this).val($(this).val().trim());
-			});
-		});
-	</script>
+            // Apply custom email validation
+            $('#Email').rules('add', {
+                customemail: true
+            });
+
+            // Optional: Restrict input to numbers only for phone
+            $('#PhoneNumber').on('keypress', function (e) {
+                if (e.which < 48 || e.which > 57) {
+                    e.preventDefault();
+                }
+            });
+
+            // Trim email on blur
+            $('#Email').on('blur', function () {
+                $(this).val($(this).val().trim());
+            });
+
+            // Restrict age input to numbers only
+            $('#Age').on('keypress', function (e) {
+                if (e.which < 48 || e.which > 57) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
 }

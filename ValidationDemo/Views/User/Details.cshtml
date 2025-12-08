@@ -41,6 +41,15 @@
 
                     <div class="row mb-3">
                         <div class="col-md-4">
+                            <strong>Date of Birth:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @Model.DateOfBirth.ToString("MMMM dd, yyyy")
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
                             <strong>Age:</strong>
                         </div>
                         <div class="col-md-8">
@@ -50,10 +59,28 @@
 
                     <div class="row mb-3">
                         <div class="col-md-4">
+                            <strong>Gender:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @Model.Gender
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
                             <strong>Phone Number:</strong>
                         </div>
                         <div class="col-md-8">
                             <a href="tel:@Model.PhoneNumber">@Model.PhoneNumber</a>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>Country:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @Model.Country
                         </div>
                     </div>
 
@@ -68,6 +95,22 @@
                             </div>
                         </div>
                     }
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>Newsletter Subscription:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @if (Model.SubscribeNewsletter)
+                            {
+                                <span class="badge bg-success">Subscribed</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Not Subscribed</span>
+                            }
+                        </div>
+                    </div>
 
                     <div class="row mb-3">
                         <div class="col-md-4">
