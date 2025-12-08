@@ -5,6 +5,11 @@ namespace ValidationDemo.Models
 {
     public class EditUserModel
     {
+        public EditUserModel()
+        {
+            DateOfBirth = DateTime.Today;
+        }
+        
         public int Id { get; set; }
 
         [Required(ErrorMessage = "Username is required")]

@@ -107,7 +107,11 @@ namespace ValidationDemo.Controllers
                 Email = user.Email,
                 Age = user.Age,
                 PhoneNumber = user.PhoneNumber,
-                Website = user.Website
+                Website = user.Website,
+                Gender = user.Gender,
+                Country = user.Country,
+                DateOfBirth = user.DateOfBirth,
+                SubscribeNewsletter = user.SubscribeNewsletter
             };
 
             return View(editModel);
