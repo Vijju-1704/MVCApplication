@@ -61,7 +61,7 @@ namespace ValidationDemo.Repositories
             }
 
             return await _context.Users
-                .AnyAsync(u => u.Username == username && u.IsActive);
+                .AnyAsync(u => u.Username == username && u.IsActive);///updates
         }
 
         // Check if email exists (excluding specific user ID)

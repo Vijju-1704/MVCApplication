@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ValidationDemo.Models;
 using ValidationDemo.Services;
-
+using System.Linq;
 namespace ValidationDemo.Controllers
 {
     [Route("user")]
@@ -199,6 +199,51 @@ namespace ValidationDemo.Controllers
             }
 
             return RedirectToAction("DeletedUsers");
+        }
+
+        /// <summary>
+        /// API endpoint for user registration (JSON)
+        /// </summary>
+        [HttpPost("api/register")]
+        public async Task<IActionResult> ApiRegister([FromBody] UserRegistrationModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                var errors = ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage)
+                    .ToList();
+
+                return BadRequest(new
+                {
+                    success = false,
+                    message = "Validation failed",
+                    errors = errors
+                });
+            }
+
+            var result = await _userService.RegisterUserAsync(model);
+
+            if (!result.Success)
+            {
+                return BadRequest(new
+                {
+                    success = false,
+                    message = result.Message
+                });
+            }
+
+            return Ok(new
+            {
+                success = true,
+                message = result.Message,
+                data = new
+                {
+                    id = result.User.Id,
+                    username = result.User.Username,
+                    email = result.User.Email
+                }
+            });
         }
     }
 }
