@@ -1,18 +1,19 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ValidationDemo.Models;
 using ValidationDemo.Services;
-
+using System.Linq;
 namespace ValidationDemo.Controllers
 {
     [Route("user")]
     public class UserController : Controller
     {
-        private readonly IUserService _userService;
+        private readonly IUserService UserService;
 
         // Dependency Injection - Inject IUserService instead of DbContext
         public UserController(IUserService userService)
+
         {
-            _userService = userService;
+            UserService = userService;
         }
 
         // GET: /user/register
@@ -35,7 +36,7 @@ namespace ValidationDemo.Controllers
             if (ModelState.IsValid)
             {
                 // Use service to register user
-                var result = await _userService.RegisterUserAsync(model);
+                var result = await UserService.RegisterUserAsync(model);
 
                 if (!result.Success)
                 {
@@ -54,7 +55,7 @@ namespace ValidationDemo.Controllers
         [HttpGet("success/{id}")]
         public async Task<IActionResult> Success([FromRoute] int id)
         {
-            var user = await _userService.GetUserByIdAsync(id);
+            var user = await UserService.GetUserByIdAsync(id);
 
             if (user == null)
             {
@@ -70,7 +71,7 @@ namespace ValidationDemo.Controllers
         [HttpGet("list")]
         public async Task<IActionResult> List()
         {
-            var users = await _userService.GetAllActiveUsersAsync();
+            var users = await UserService.GetAllActiveUsersAsync();
             return View(users);
         }
 
@@ -78,7 +79,7 @@ namespace ValidationDemo.Controllers
         [HttpGet("details/{id}")]
         public async Task<IActionResult> Details([FromRoute] int id)
         {
-            var user = await _userService.GetUserByIdAsync(id);
+            var user = await UserService.GetUserByIdAsync(id);
 
             if (user == null || !user.IsActive)
             {
@@ -92,7 +93,7 @@ namespace ValidationDemo.Controllers
         [HttpGet("edit/{id}")]
         public async Task<IActionResult> Edit([FromRoute] int id)
         {
-            var user = await _userService.GetUserByIdAsync(id);
+            var user = await UserService.GetUserByIdAsync(id);
 
             if (user == null || !user.IsActive)
             {
@@ -126,7 +127,7 @@ namespace ValidationDemo.Controllers
             if (ModelState.IsValid)
             {
                 // Use service to update user
-                var result = await _userService.UpdateUserAsync(model);
+                var result = await UserService.UpdateUserAsync(model);
 
                 if (!result.Success)
                 {
@@ -145,7 +146,7 @@ namespace ValidationDemo.Controllers
         [HttpGet("delete/{id}")]
         public async Task<IActionResult> Delete([FromRoute] int id)
         {
-            var user = await _userService.GetUserByIdAsync(id);
+            var user = await UserService.GetUserByIdAsync(id);
 
             if (user == null || !user.IsActive)
             {
@@ -161,7 +162,7 @@ namespace ValidationDemo.Controllers
         public async Task<IActionResult> DeleteConfirmed([FromRoute] int id)
         {
             // Use service to delete user
-            var result = await _userService.DeleteUserAsync(id);
+            var result = await UserService.DeleteUserAsync(id);
 
             if (!result.Success)
             {
@@ -177,7 +178,7 @@ namespace ValidationDemo.Controllers
         [HttpGet("deleted")]
         public async Task<IActionResult> DeletedUsers()
         {
-            var deletedUsers = await _userService.GetAllDeletedUsersAsync();
+            var deletedUsers = await UserService.GetAllDeletedUsersAsync();
             return View(deletedUsers);
         }
 
@@ -187,7 +188,7 @@ namespace ValidationDemo.Controllers
         public async Task<IActionResult> Restore([FromRoute] int id)
         {
             // Use service to restore user
-            var result = await _userService.RestoreUserAsync(id);
+            var result = await UserService.RestoreUserAsync(id);
 
             if (!result.Success)
             {
@@ -199,6 +200,51 @@ namespace ValidationDemo.Controllers
             }
 
             return RedirectToAction("DeletedUsers");
+        }
+
+        /// <summary>
+        /// API endpoint for user registration (JSON)
+        /// </summary>
+        [HttpPost("api/register")]
+        public async Task<IActionResult> ApiRegister([FromBody] UserRegistrationModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                var errors = ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage)
+                    .ToList();
+
+                return BadRequest(new
+                {
+                    success = false,
+                    message = "Validation failed",
+                    errors = errors
+                });
+            }
+
+            var result = await UserService.RegisterUserAsync(model);
+
+            if (!result.Success)
+            {
+                return BadRequest(new
+                {
+                    success = false,
+                    message = result.Message
+                });
+            }
+
+            return Ok(new
+            {
+                success = true,
+                message = result.Message,
+                data = new
+                {
+                    id = result.User.Id,
+                    username = result.User.Username,
+                    email = result.User.Email
+                }
+            });
         }
     }
 }
