@@ -18,6 +18,8 @@ namespace ValidationDemo.Models
 
         [Required(ErrorMessage = "Email field must not be empty")]
         [CustomEmail(ErrorMessage = "Please enter a valid email address")]
+        [RegularExpression(@"^[^\s@]+@[^\s@]+\.[^\s@]+$",
+    ErrorMessage = "Enter a complete email address (e.g., user@example.com).")]
         [Display(Name = "Email Address *")]
         public string Email { get; set; }
 

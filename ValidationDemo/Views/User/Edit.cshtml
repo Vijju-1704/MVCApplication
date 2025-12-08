@@ -32,8 +32,14 @@
                         <!-- Email Field -->
                         <div class="mb-3">
                             <label asp-for="Email" class="form-label"></label>
-                            <input asp-for="Email" class="form-control" placeholder="Enter email" />
-                            <span asp-validation-for="Email" class="text-danger"></span>
+                            <input asp-for="Email"
+                                   class="form-control"
+                                   placeholder="user@example.com"
+                                   type="email"
+                                   autocomplete="email" />
+                            <small class="form-text text-muted">
+                                Enter a valid email address
+                            </small>
                         </div>
 
                         <!-- Date of Birth Field -->

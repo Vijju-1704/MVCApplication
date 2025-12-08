@@ -34,10 +34,16 @@
                         </div>
 
                         <!-- Email Field -->
+                        <!-- Email Field -->
                         <div class="mb-3">
                             <label asp-for="Email" class="form-label"></label>
-                            <input asp-for="Email" class="form-control" placeholder="Enter email" />
+                            <input asp-for="Email"
+                                   type="text"
+                                   class="form-control" />
                             <span asp-validation-for="Email" class="text-danger"></span>
+                            <small class="form-text text-muted">
+                                Enter a valid email address (e.g., user@example.com)
+                            </small>
                         </div>
 
                         <!-- Password Field -->
@@ -64,7 +70,7 @@
                                    class="form-control"
                                    type="date"
                                    max="@DateTime.Now.ToString("yyyy-MM-dd")" />
-                                   <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                            <span asp-validation-for="DateOfBirth" class="text-danger"></span>
                         </div>
 
                         <!-- Age Field -->

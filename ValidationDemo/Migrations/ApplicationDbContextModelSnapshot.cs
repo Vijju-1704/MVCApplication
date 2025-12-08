@@ -30,9 +30,6 @@ namespace ValidationDemo.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<bool>("AcceptTerms")
-                        .HasColumnType("bit");
-
                     b.Property<int>("Age")
                         .HasColumnType("int");
 
