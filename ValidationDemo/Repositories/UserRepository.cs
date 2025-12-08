@@ -14,20 +14,20 @@ namespace ValidationDemo.Repositories
         }
 
         // Get user by ID
-        public async Task<UserEntity> GetByIdAsync(int id)
+        public async Task<UserEntity?> GetByIdAsync(int id)
         {
             return await _context.Users.FindAsync(id);
         }
 
         // Get user by username
-        public async Task<UserEntity> GetByUsernameAsync(string username)
+        public async Task<UserEntity?> GetByUsernameAsync(string username)
         {
             return await _context.Users
                 .FirstOrDefaultAsync(u => u.Username == username);
         }
 
         // Get user by email
-        public async Task<UserEntity> GetByEmailAsync(string email)
+        public async Task<UserEntity?> GetByEmailAsync(string email)
         {
             return await _context.Users
                 .FirstOrDefaultAsync(u => u.Email == email);

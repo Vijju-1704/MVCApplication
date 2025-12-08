@@ -15,7 +15,7 @@ namespace ValidationDemo.Services
         }
 
         // Register new user
-        public async Task<(bool Success, string Message, UserEntity User)> RegisterUserAsync(UserRegistrationModel model)
+        public async Task<(bool Success, string Message, UserEntity? User)> RegisterUserAsync(UserRegistrationModel model)
         {
             // Check if username exists
             if (await _userRepository.UsernameExistsAsync(model.Username))
@@ -49,7 +49,7 @@ namespace ValidationDemo.Services
         }
 
         // Update user
-        public async Task<(bool Success, string Message, UserEntity User)> UpdateUserAsync(EditUserModel model)
+        public async Task<(bool Success, string Message, UserEntity? User)> UpdateUserAsync(EditUserModel model)
         {
             // Get user
             var user = await _userRepository.GetByIdAsync(model.Id);
