@@ -21,17 +21,25 @@ namespace ValidationDemo.Models
 
         [Required]
         [MaxLength(255)]
-        public string PasswordHash { get; set; }
+        public string? PasswordHash { get; set; }
 
         [Required]
         public int Age { get; set; }
 
         [Required]
+        [MaxLength(10)]
+        public string? Gender { get; set; }
+
+        [Required]
         [MaxLength(20)]
-        public string PhoneNumber { get; set; }
+        public string? PhoneNumber { get; set; }
+
+        [Required]
+        [MaxLength(100)]
+        public string? Country { get; set; }
 
         [MaxLength(200)]
-        public string Website { get; set; }
+        public string? Website { get; set; }
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 

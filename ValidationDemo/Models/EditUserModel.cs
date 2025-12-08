@@ -10,22 +10,31 @@ namespace ValidationDemo.Models
         [Required(ErrorMessage = "Username is required")]
         [StringLength(10, MinimumLength = 3, ErrorMessage = "Username length must be within 3 to 10 characters")]
         [Display(Name = "User Name")]
-        public string Username { get; set; }
+        public string? Username { get; set; }
 
         [Required(ErrorMessage = "Email field must not be empty")]
         [EmailAddress(ErrorMessage = "Invalid Email Address")]
         [Display(Name = "Email Address")]
-        public string Email { get; set; }
+        public string? Email { get; set; }
 
         [Required(ErrorMessage = "Age field is mandatory")]
         [Range(18, 100, ErrorMessage = "Age must be between 18 and 100 years")]
         [Display(Name = "Age")]
         public int Age { get; set; }
 
+        [Required(ErrorMessage = "Please select your gender")]
+        [Display(Name = "Gender")]
+        public string? Gender { get; set; }
+
         [Required(ErrorMessage = "Phone Number must be filled")]
         [Phone(ErrorMessage = "Invalid mobile number")]
         [Display(Name = "Mobile Number")]
-        public string PhoneNumber { get; set; }
+        [IndianMobile(ErrorMessage = "Please enter a valid 10-digit Indian mobile number")]
+        public string? PhoneNumber { get; set; }
+
+        [Required(ErrorMessage = "Please select a country")]
+        [Display(Name = "Country")]
+        public string? Country { get; set; }
 
         [Url(ErrorMessage = "Invalid Url")]
         [Display(Name = "Website(Optional)")]
