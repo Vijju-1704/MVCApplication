@@ -110,18 +110,10 @@
                         <!-- Country Field (Dropdown) -->
                         <div class="mb-3">
                             <label asp-for="Country" class="form-label"></label>
-                            <select asp-for="Country" class="form-control form-select">
-                                <option value="">-- Select Country --</option>
-                                <option value="India">India</option>
-                                <option value="USA">United States</option>
-                                <option value="UK">United Kingdom</option>
-                                <option value="Canada">Canada</option>
-                                <option value="Australia">Australia</option>
-                                <option value="Germany">Germany</option>
-                                <option value="France">France</option>
-                                <option value="Japan">Japan</option>
-                                <option value="China">China</option>
-                                <option value="Brazil">Brazil</option>
+                            <select asp-for="Country"
+                                    asp-items="Html.GetEnumSelectList<ValidationDemo.Enums.CountryEnum>()"
+                                    class="form-select">
+                                    <option value="">-- Select Country --</option>
                             </select>
                             <span asp-validation-for="Country" class="text-danger"></span>
                         </div>

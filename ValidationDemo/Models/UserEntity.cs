@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using ValidationDemo.Enums;
 
 namespace ValidationDemo.Models
 {
@@ -38,7 +39,7 @@ namespace ValidationDemo.Models
 
         [Required]
         [MaxLength(100)]
-        public string Country { get; set; }
+        public CountryEnum Country { get; set; }
 
         [MaxLength(200)]
         public string Website { get; set; }

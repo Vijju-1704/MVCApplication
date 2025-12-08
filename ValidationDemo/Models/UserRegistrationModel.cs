@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using ValidationDemo.Enums;
 using ValidationDemo.ValidationAttributes;
 
 namespace ValidationDemo.Models
@@ -61,8 +62,7 @@ namespace ValidationDemo.Models
         // Dropdown - Country Selection
         [Required(ErrorMessage = "Please select a country")]
         [Display(Name = "Country *")]
-        public string Country { get; set; }
-
+        public CountryEnum Country { get; set; }
         [Url(ErrorMessage = "Invalid Url")]
         [Display(Name = "Website (Optional)")]
         public string? Website { get; set; }

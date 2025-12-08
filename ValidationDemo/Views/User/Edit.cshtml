@@ -32,14 +32,8 @@
                         <!-- Email Field -->
                         <div class="mb-3">
                             <label asp-for="Email" class="form-label"></label>
-                            <input asp-for="Email"
-                                   class="form-control"
-                                   placeholder="user@example.com"
-                                   type="email"
-                                   autocomplete="email" />
-                            <small class="form-text text-muted">
-                                Enter a valid email address
-                            </small>
+                            <input asp-for="Email" class="form-control" placeholder="Enter email" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
                         </div>
 
                         <!-- Date of Birth Field -->
@@ -90,18 +84,10 @@
                         <!-- Country Field (Dropdown) -->
                         <div class="mb-3">
                             <label asp-for="Country" class="form-label"></label>
-                            <select asp-for="Country" class="form-control form-select">
+                            <select asp-for="Country"
+                                    asp-items="Html.GetEnumSelectList<ValidationDemo.Enums.CountryEnum>()"
+                                    class="form-select">
                                 <option value="">-- Select Country --</option>
-                                <option value="India">India</option>
-                                <option value="USA">United States</option>
-                                <option value="UK">United Kingdom</option>
-                                <option value="Canada">Canada</option>
-                                <option value="Australia">Australia</option>
-                                <option value="Germany">Germany</option>
-                                <option value="France">France</option>
-                                <option value="Japan">Japan</option>
-                                <option value="China">China</option>
-                                <option value="Brazil">Brazil</option>
                             </select>
                             <span asp-validation-for="Country" class="text-danger"></span>
                         </div>

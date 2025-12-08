@@ -1,0 +1,97 @@
+﻿@* This partial can work with both UserRegistrationModel and EditUserModel *@
+@model ValidationDemo.Models.UserRegistrationModel
+<!-- Username Field -->
+<div class="mb-3">
+    <label asp-for="Username" class="form-label"></label>
+    <input asp-for="Username" class="form-control" placeholder="Enter username" />
+    <span asp-validation-for="Username" class="text-danger"></span>
+</div>
+
+<!-- Email Field -->
+<div class="mb-3">
+    <label asp-for="Email" class="form-label"></label>
+    <input asp-for="Email"
+           type="text"
+           class="form-control"
+           placeholder="user@example.com" />
+    <span asp-validation-for="Email" class="text-danger"></span>
+    <small class="form-text text-muted">
+        Enter a valid email address (e.g., user@example.com)
+    </small>
+</div>
+
+<!-- Date of Birth Field -->
+<div class="mb-3">
+    <label asp-for="DateOfBirth" class="form-label"></label>
+    <input asp-for="DateOfBirth"
+           class="form-control"
+           type="date"
+           max="@DateTime.Now.ToString("yyyy-MM-dd")" />
+    <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+</div>
+
+<!-- Age Field -->
+<div class="mb-3">
+    <label asp-for="Age" class="form-label"></label>
+    <input asp-for="Age" class="form-control" placeholder="Enter age" min="0" />
+    <span asp-validation-for="Age" class="text-danger"></span>
+</div>
+
+<!-- Gender Field -->
+<div class="mb-3">
+    <label class="form-label">@Html.DisplayNameFor(m => m.Gender)</label>
+    <div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" asp-for="Gender" value="Male" id="genderMale" />
+            <label class="form-check-label" for="genderMale">Male</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" asp-for="Gender" value="Female" id="genderFemale" />
+            <label class="form-check-label" for="genderFemale">Female</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" asp-for="Gender" value="Other" id="genderOther" />
+            <label class="form-check-label" for="genderOther">Other</label>
+        </div>
+    </div>
+    <span asp-validation-for="Gender" class="text-danger d-block"></span>
+</div>
+
+<!-- Phone Number Field -->
+<div class="mb-3">
+    <label asp-for="PhoneNumber" class="form-label"></label>
+    <input asp-for="PhoneNumber" class="form-control" placeholder="Enter phone number" />
+    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+</div>
+
+<!-- Country Field -->
+<div class="mb-3">
+    <label asp-for="Country" class="form-label"></label>
+    <select asp-for="Country" class="form-control form-select">
+        <option value="">-- Select Country --</option>
+        <option value="India">India</option>
+        <option value="USA">United States</option>
+        <option value="UK">United Kingdom</option>
+        <option value="Canada">Canada</option>
+        <option value="Australia">Australia</option>
+        <option value="Germany">Germany</option>
+        <option value="France">France</option>
+        <option value="Japan">Japan</option>
+        <option value="China">China</option>
+        <option value="Brazil">Brazil</option>
+    </select>
+    <span asp-validation-for="Country" class="text-danger"></span>
+</div>
+
+<!-- Website Field -->
+<div class="mb-3">
+    <label asp-for="Website" class="form-label"></label>
+    <input asp-for="Website" class="form-control" placeholder="https://example.com" />
+    <span asp-validation-for="Website" class="text-danger"></span>
+</div>
+
+<!-- Subscribe Newsletter Checkbox -->
+<div class="mb-3 form-check">
+    <input asp-for="SubscribeNewsletter" class="form-check-input" type="checkbox" />
+    <label asp-for="SubscribeNewsletter" class="form-check-label"></label>
+</div>
