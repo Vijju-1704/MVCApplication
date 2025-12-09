@@ -13,9 +13,14 @@ public class IndianMobileAttribute : ValidationAttribute, IClientModelValidator
             return ValidationResult.Success;
         }
 
+        string? phone = value?.ToString();
+        if (string.IsNullOrEmpty(phone))
+        {
+            return ValidationResult.Success;
+        }
+
         // Remove spaces, dashes, parentheses
-        string? phone = value.ToString()
-            .Replace(" ", "")
+        phone = phone.Replace(" ", "")
             .Replace("-", "")
             .Replace("(", "")
             .Replace(")", "");

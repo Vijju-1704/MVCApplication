@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using ValidationDemo.Constants;
 using ValidationDemo.Data;
 using ValidationDemo.Models;
 
@@ -16,21 +17,40 @@ namespace ValidationDemo.Repositories
         // Get user by ID
         public async Task<UserEntity?> GetByIdAsync(int id)
         {
-            return await DbContect.Users.FindAsync(id);
+            // FindAsync may return null, so handle that case
+            var user = await DbContect.Users.FindAsync(id);
+            if (user == null)
+            {
+                // You may want to throw or handle this differently based on your app's needs
+                throw new InvalidOperationException(Messages.RepoUserNotFound);
+            }
+            return user;
         }
 
         // Get user by username
         public async Task<UserEntity?> GetByUsernameAsync(string username)
         {
-            return await DbContect.Users
+            var user = await DbContect.Users
                 .FirstOrDefaultAsync(u => u.Username == username);
+
+            if (user == null)
+            {
+                throw new InvalidOperationException(Messages.RepoUserByUsernameNotFound);
+            }
+            return user;
         }
 
         // Get user by email
         public async Task<UserEntity?> GetByEmailAsync(string email)
         {
-            return await DbContect.Users
+            var user = await DbContect.Users
                 .FirstOrDefaultAsync(u => u.Email == email);
+
+            if (user == null)
+            {
+                throw new InvalidOperationException(Messages.RepoUserByEmailNotFound);
+            }
+            return user;
         }
 
         // Get all active users

@@ -5,9 +5,9 @@ namespace ValidationDemo.Repositories
     public interface IUserRepository
     {
         // Get operations
-        Task<UserEntity> GetByIdAsync(int id);
-        Task<UserEntity> GetByUsernameAsync(string username);
-        Task<UserEntity> GetByEmailAsync(string email);
+        Task<UserEntity?> GetByIdAsync(int id);
+        Task<UserEntity?> GetByUsernameAsync(string username);
+        Task<UserEntity?> GetByEmailAsync(string email);
         Task<IEnumerable<UserEntity>> GetAllActiveUsersAsync();
         Task<IEnumerable<UserEntity>> GetAllDeletedUsersAsync();
 

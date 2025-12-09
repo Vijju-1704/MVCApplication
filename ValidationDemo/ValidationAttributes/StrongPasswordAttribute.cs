@@ -13,6 +13,10 @@ namespace ValidationDemo.ValidationAttributes
             }
 
             string? password = value.ToString();
+            if (password == null)
+            {
+                return ValidationResult.Success;
+            }
 
             bool hasUpperCase = password.Any(char.IsUpper);
             bool hasLowerCase = password.Any(char.IsLower);

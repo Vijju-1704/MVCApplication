@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 
 public class CustomEmailAttribute : ValidationAttribute, IClientModelValidator
 {
-    private const string? EmailPattern = @"^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9])?@[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?)+$";
+    private const string EmailPattern = @"^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9])?@[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?)+$";
 
     protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
     {
@@ -13,7 +13,11 @@ public class CustomEmailAttribute : ValidationAttribute, IClientModelValidator
             return ValidationResult.Success;
         }
 
-        string? email = value.ToString().Trim();
+        string? email = value?.ToString()?.Trim();
+        if (string.IsNullOrEmpty(email))
+        {
+            return ValidationResult.Success;
+        }
 
         // Check length
         if (email.Length > 254)

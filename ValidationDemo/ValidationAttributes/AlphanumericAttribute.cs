@@ -10,11 +10,11 @@ namespace ValidationDemo.ValidationAttributes
             if (value == null || string.IsNullOrWhiteSpace(value.ToString()))
             {
                 return ValidationResult.Success;
-            }
+            }   
 
             string? stringValue = value.ToString();
 
-            if (stringValue.All(char.IsLetterOrDigit))
+            if (!string.IsNullOrEmpty(stringValue) && stringValue.All(char.IsLetterOrDigit))
             {
                 return ValidationResult.Success;
             }
