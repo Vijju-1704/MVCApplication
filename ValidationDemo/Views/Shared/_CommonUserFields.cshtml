@@ -59,8 +59,13 @@
 <!-- Phone Number Field -->
 <div class="mb-3">
     <label for="PhoneNumber" class="form-label">Phone Number</label>
-    <input asp-for="PhoneNumber" class="form-control" placeholder="Enter phone number" />
-    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+    <input asp-for="PhoneNumber"
+           class="form-control"
+           placeholder="9876543210"
+           maxlength="10"
+           inputmode="numeric"
+           pattern="[6-9][0-9]{9}" />    
+           <span asp-validation-for="PhoneNumber" class="text-danger"></span>
 </div>
 
 <!-- Country Field (Dropdown) -->

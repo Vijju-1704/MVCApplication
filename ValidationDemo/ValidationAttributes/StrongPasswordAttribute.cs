@@ -5,14 +5,14 @@ namespace ValidationDemo.ValidationAttributes
 {
     public class StrongPasswordAttribute : ValidationAttribute,IClientModelValidator
     {
-        protected override ValidationResult IsValid(object value, ValidationContext validationContext)
+        protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
         {
             if (value == null || string.IsNullOrWhiteSpace(value.ToString()))
             {
                 return ValidationResult.Success;
             }
 
-            string password = value.ToString();
+            string? password = value.ToString();
 
             bool hasUpperCase = password.Any(char.IsUpper);
             bool hasLowerCase = password.Any(char.IsLower);

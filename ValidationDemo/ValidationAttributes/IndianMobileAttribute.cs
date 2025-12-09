@@ -6,7 +6,7 @@ public class IndianMobileAttribute : ValidationAttribute, IClientModelValidator
 {
     private const string MobilePattern = @"^[6-9]\d{9}$";
 
-    protected override ValidationResult IsValid(object value, ValidationContext validationContext)
+    protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
     {
         if (value == null || string.IsNullOrWhiteSpace(value.ToString()))
         {
@@ -14,7 +14,7 @@ public class IndianMobileAttribute : ValidationAttribute, IClientModelValidator
         }
 
         // Remove spaces, dashes, parentheses
-        string phone = value.ToString()
+        string? phone = value.ToString()
             .Replace(" ", "")
             .Replace("-", "")
             .Replace("(", "")

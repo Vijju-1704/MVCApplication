@@ -9,13 +9,13 @@ namespace ValidationDemo.Services
     {
         private readonly IUserRepository UserRepository;
 
-        public UserService(IUserRepository userRepository)
+        public UserService(IUserRepository UserRepository)
         {
-            UserRepository = userRepository;
+            this.UserRepository = UserRepository;
         }
 
         // Register new user
-        public async Task<(bool Success, string Message, UserEntity? User)> RegisterUserAsync(UserRegistrationModel model)
+        public async Task<(bool Success, string Message, UserEntity User)> RegisterUserAsync(UserRegistrationModel model)
         {
 
             // Check if username exists

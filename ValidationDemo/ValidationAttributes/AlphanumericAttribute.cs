@@ -5,14 +5,14 @@ namespace ValidationDemo.ValidationAttributes
 {
     public class AlphanumericAttribute : ValidationAttribute,IClientModelValidator
     {
-        protected override ValidationResult IsValid(object value, ValidationContext validationContext)
+        protected override ValidationResult? IsValid(object? value, ValidationContext? validationContext)
         {
             if (value == null || string.IsNullOrWhiteSpace(value.ToString()))
             {
                 return ValidationResult.Success;
             }
 
-            string stringValue = value.ToString();
+            string? stringValue = value.ToString();
 
             if (stringValue.All(char.IsLetterOrDigit))
             {
@@ -27,13 +27,13 @@ namespace ValidationDemo.ValidationAttributes
             {
                 throw new ArgumentNullException(nameof(context));
             }
-            context.Attributes.Add("data-val", "true");
-            context.Attributes.Add("data-val-alphanumeric",
-              ErrorMessage ?? "Only alphanumeric characters are allowed");
+            //context.Attributes.Add("data-val", "true");
+            //context.Attributes.Add("data-val-alphanumeric",
+            //  ErrorMessage ?? "Only alphanumeric characters are allowed");
 
-            //MergeAttribute(context.Attributes, "data-val", "true");
-            //MergeAttribute(context.Attributes, "data-val-alphanumeric",
-            //    ErrorMessage ?? "Only alphanumeric characters are allowed");
+            MergeAttribute(context.Attributes, "data-val", "true");
+            MergeAttribute(context.Attributes, "data-val-alphanumeric",
+                ErrorMessage ?? "Only alphanumeric characters are allowed");
         }
 
         private bool MergeAttribute(IDictionary<string, string> attributes, string key, string value)

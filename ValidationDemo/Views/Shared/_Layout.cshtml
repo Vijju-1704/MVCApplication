@@ -11,7 +11,7 @@
 	<header>
 		<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
 			<div class="container">
-				<a class="navbar-brand fw-bold fs-3" asp-controller="User" asp-action="Register">My Users 👥</a>
+				<a class="navbar-brand fw-bold fs-3" asp-controller="User" asp-action="Register">User Portal 👥</a>
 				<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
 					<span class="navbar-toggler-icon"></span>
 				</button>
@@ -24,11 +24,11 @@
 						@if (Context.Session.GetString("Registered") == "true")
 						{
 							<li class="nav-item">
-								<a class="nav-link" asp-controller="User" asp-action="List">View Users</a>
+								<a class="nav-link" asp-controller="UserManagement" asp-action="List">View Users</a>
 							</li>
 
 							<li class="nav-item">
-								<a class="nav-link" asp-controller="User" asp-action="DeletedUsers">Deleted Users</a>
+								<a class="nav-link" asp-controller="UserManagement" asp-action="DeletedUsers">Deleted Users</a>
 							</li>
 						}
 					</ul>

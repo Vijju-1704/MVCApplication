@@ -65,7 +65,7 @@
                     <td>
                         @if (isDeletedView)
                         {
-                            <form asp-controller="User" asp-action="Restore" asp-route-id="@user.Id" method="post" style="display: inline;">
+                            <form asp-controller="UserManagement" asp-action="Restore" asp-route-id="@user.Id" method="post" style="display: inline;">
                                 <button type="submit" class="btn btn-sm btn-success"
                                         onclick="return confirm('Are you sure you want to restore this user?');">
                                     <i class="bi bi-arrow-counterclockwise"></i> Restore
@@ -86,7 +86,7 @@
                                class="btn btn-sm btn-warning me-1">
                                 Edit
                             </a>
-                            <a asp-controller="User"
+                            <a asp-controller="UserManagement"
                                asp-action="Delete"
                                asp-route-id="@user.Id"
                                class="btn btn-sm btn-danger">

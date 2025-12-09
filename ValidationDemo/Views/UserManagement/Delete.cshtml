@@ -83,12 +83,12 @@
                         </div>
                     </div>
 
-                    <form asp-controller="User" asp-action="DeleteConfirmed" asp-route-id="@Model.Id" method="post">
+                    <form asp-controller="UserManagement" asp-action="DeleteConfirmed" asp-route-id="@Model.Id" method="post">
                         <div class="d-flex gap-2">
                             <button type="submit" class="btn btn-danger">
                                 <i class="bi bi-trash"></i> Yes, Delete User
                             </button>
-                            <a asp-controller="User" asp-action="List" class="btn btn-secondary">
+                            <a asp-controller="UserManagement" asp-action="List" class="btn btn-secondary">
                                 <i class="bi bi-x-circle"></i> Cancel
                             </a>
                             <a asp-controller="User" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">

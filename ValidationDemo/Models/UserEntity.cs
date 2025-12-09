@@ -13,15 +13,15 @@ namespace ValidationDemo.Models
 
         [Required]
         [MaxLength(50)]
-        public string Username { get; set; }
+        public string? Username { get; set; }
 
         [Required]
         [MaxLength(100)]
-        public string Email { get; set; }
+        public string? Email { get; set; }
 
         [Required]
         [MaxLength(255)]
-        public string PasswordHash { get; set; }
+        public string? PasswordHash { get; set; }
 
         [Required]
         public DateTime DateOfBirth { get; set; }
@@ -31,18 +31,18 @@ namespace ValidationDemo.Models
 
         [Required]
         [MaxLength(10)]
-        public string Gender { get; set; }
+        public string? Gender { get; set; }
 
         [Required]
         [MaxLength(20)]
-        public string PhoneNumber { get; set; }
+        public string? PhoneNumber { get; set; }
 
         [Required]
         [MaxLength(100)]
         public CountryEnum Country { get; set; }
 
         [MaxLength(200)]
-        public string Website { get; set; }
+        public string? Website { get; set; }
 
         
         //public bool AcceptTerms { get; set; }
