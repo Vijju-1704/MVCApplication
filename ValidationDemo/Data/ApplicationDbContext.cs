@@ -34,6 +34,8 @@ namespace ValidationDemo.Data
                 entity.Property(u => u.CreatedAt)
                     .HasDefaultValueSql("GETUTCDATE()");
 
+                entity.Property(u => u.Country)
+                    .HasConversion<string>();
                 //entity.Property(u => u.IsActive)
                 //       .HasDefaultValue(true).ValueGeneratedOnAdd();
 

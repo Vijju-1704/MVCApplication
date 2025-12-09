@@ -1,28 +1,27 @@
-﻿@* This partial can work with both UserRegistrationModel and EditUserModel *@
-@model ValidationDemo.Models.UserRegistrationModel
+﻿@model ValidationDemo.Models.UserBaseModel
 <!-- Username Field -->
 <div class="mb-3">
-    <label asp-for="Username" class="form-label"></label>
+    <label for="Username" class="form-label">Username</label>
     <input asp-for="Username" class="form-control" placeholder="Enter username" />
     <span asp-validation-for="Username" class="text-danger"></span>
 </div>
 
 <!-- Email Field -->
 <div class="mb-3">
-    <label asp-for="Email" class="form-label"></label>
+    <label for="Email" class="form-label">Email</label>
     <input asp-for="Email"
            type="text"
            class="form-control"
-           placeholder="user@example.com" />
+           placeholder="Enter email" />
     <span asp-validation-for="Email" class="text-danger"></span>
     <small class="form-text text-muted">
         Enter a valid email address (e.g., user@example.com)
     </small>
 </div>
 
-<!-- Date of Birth Field -->
+<!-- Date of Birth Field (Date Picker) -->
 <div class="mb-3">
-    <label asp-for="DateOfBirth" class="form-label"></label>
+    <label for="DateOfBirth" class="form-label">Date of Birth</label>
     <input asp-for="DateOfBirth"
            class="form-control"
            type="date"
@@ -32,14 +31,14 @@
 
 <!-- Age Field -->
 <div class="mb-3">
-    <label asp-for="Age" class="form-label"></label>
-    <input asp-for="Age" class="form-control" placeholder="Enter age" min="0" />
+    <label for="Age" class="form-label">Age</label>
+    <input asp-for="Age" class="form-control" placeholder="Enter age" min="0" type="number" />
     <span asp-validation-for="Age" class="text-danger"></span>
 </div>
 
-<!-- Gender Field -->
+<!-- Gender Field (Radio Buttons) -->
 <div class="mb-3">
-    <label class="form-label">@Html.DisplayNameFor(m => m.Gender)</label>
+    <label class="form-label">Gender</label>
     <div>
         <div class="form-check form-check-inline">
             <input class="form-check-input" type="radio" asp-for="Gender" value="Male" id="genderMale" />
@@ -59,38 +58,30 @@
 
 <!-- Phone Number Field -->
 <div class="mb-3">
-    <label asp-for="PhoneNumber" class="form-label"></label>
+    <label for="PhoneNumber" class="form-label">Phone Number</label>
     <input asp-for="PhoneNumber" class="form-control" placeholder="Enter phone number" />
     <span asp-validation-for="PhoneNumber" class="text-danger"></span>
 </div>
 
-<!-- Country Field -->
+<!-- Country Field (Dropdown) -->
 <div class="mb-3">
-    <label asp-for="Country" class="form-label"></label>
-    <select asp-for="Country" class="form-control form-select">
+    <label for="Country" class="form-label">Country</label>
+    <select asp-for="Country"
+            asp-items="Html.GetEnumSelectList<ValidationDemo.Enums.CountryEnum>()"
+            class="form-select">
         <option value="">-- Select Country --</option>
-        <option value="India">India</option>
-        <option value="USA">United States</option>
-        <option value="UK">United Kingdom</option>
-        <option value="Canada">Canada</option>
-        <option value="Australia">Australia</option>
-        <option value="Germany">Germany</option>
-        <option value="France">France</option>
-        <option value="Japan">Japan</option>
-        <option value="China">China</option>
-        <option value="Brazil">Brazil</option>
     </select>
     <span asp-validation-for="Country" class="text-danger"></span>
 </div>
 
-<!-- Website Field -->
+<!-- Website Field (Optional) -->
 <div class="mb-3">
-    <label asp-for="Website" class="form-label"></label>
+    <label for="Website" class="form-label">Website</label>
     <input asp-for="Website" class="form-control" placeholder="https://example.com" />
     <span asp-validation-for="Website" class="text-danger"></span>
 </div>
 
-<!-- Subscribe Newsletter Checkbox -->
+<!-- Subscribe Newsletter Checkbox (Optional) -->
 <div class="mb-3 form-check">
     <input asp-for="SubscribeNewsletter" class="form-check-input" type="checkbox" />
     <label asp-for="SubscribeNewsletter" class="form-check-label"></label>

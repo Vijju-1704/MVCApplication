@@ -40,7 +40,7 @@ namespace ValidationDemo.Services
                 Age = model.Age,
                 Gender = model.Gender,
                 PhoneNumber = model.PhoneNumber,
-                Country = model.Country,
+                Country = (Enums.CountryEnum)model.Country,
                 Website = model.Website ?? string.Empty,
                 //AcceptTerms = model.AcceptTerms,
                 SubscribeNewsletter = model.SubscribeNewsletter,
@@ -87,7 +87,7 @@ namespace ValidationDemo.Services
             user.Age = model.Age;
             user.Gender = model.Gender;
             user.PhoneNumber = model.PhoneNumber;
-            user.Country = model.Country;
+            user.Country = (Enums.CountryEnum)model.Country;
             user.Website = model.Website ?? string.Empty;
             user.SubscribeNewsletter = model.SubscribeNewsletter;
 
